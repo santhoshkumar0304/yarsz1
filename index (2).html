@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="YARSZ TECHNOLOGIES — Technology, talent and transformation for modern businesses.">
+<title>YARSZ TECHNOLOGIES | Technology. Talent. Transformation.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+  --gold:#D6A632;--gold2:#F5D477;--gold3:#9A6B13;--black:#080808;
+  --dark:#11110F;--white:#fff;--cream:#F8F4E9;--muted:#B8B5AD;
+  --line:rgba(214,166,50,.22);--max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",sans-serif;background:var(--black);color:var(--white);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:min(calc(100% - 40px),var(--max));margin:auto}
+.section{padding:110px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;line-height:1.03}
+h2{font-size:clamp(2.4rem,5vw,5rem);letter-spacing:-.055em}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--gold);padding:14px 22px;border-radius:999px;font-weight:700;transition:.3s;cursor:pointer}
+.btn.gold{background:var(--gold);color:#090909}
+.btn.gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.ghost{color:var(--white);border-color:rgba(255,255,255,.25)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:.35s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(8,8,8,.92);backdrop-filter:blur(18px);border-color:rgba(255,255,255,.08)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;min-width:max-content}
+.brand-mark{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;border-radius:12px;color:var(--gold2);font-family:"Space Grotesk";font-weight:700;letter-spacing:-2px;box-shadow:0 0 25px rgba(214,166,50,.12)}
+.brand-text strong{font-family:"Space Grotesk";font-size:1.05rem;letter-spacing:.08em}
+.brand-text span{display:block;color:var(--gold2);font-size:.55rem;letter-spacing:.25em;margin-top:-3px}
+.navlinks{display:flex;align-items:center;gap:26px;font-size:.88rem;color:#d8d8d3}
+.navlinks a{transition:.25s}.navlinks a:hover{color:var(--gold2)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.menu{display:none;background:none;border:0;color:#fff;font-size:1.6rem}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:
+radial-gradient(circle at 75% 35%,rgba(214,166,50,.13),transparent 27%),
+radial-gradient(circle at 15% 85%,rgba(214,166,50,.06),transparent 30%),var(--black)}
+.grid-bg{position:absolute;inset:0;opacity:.32;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.hero-orb{position:absolute;width:560px;height:560px;border:1px solid rgba(214,166,50,.16);border-radius:50%;right:-120px;top:16%;box-shadow:0 0 90px rgba(214,166,50,.06) inset}
+.hero-orb:after{content:"";position:absolute;inset:55px;border:1px solid rgba(214,166,50,.13);border-radius:50%}
+.hero-content{position:relative;z-index:2;padding-top:95px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:70px}
+.hero h1{font-size:clamp(3.6rem,8vw,8.2rem);letter-spacing:-.075em;margin:23px 0 28px}
+.hero h1 .gold{color:var(--gold2)}
+.hero-copy{max-width:650px;color:#c6c3bb;font-size:1.05rem}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.hero-note{margin-top:23px;color:#77736b;font-size:.78rem}
+.hero-visual{display:flex;justify-content:center;align-items:center}
+.logo-card{width:min(410px,100%);aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#f4eee0);border-radius:34px;box-shadow:0 30px 90px rgba(0,0,0,.45);transform:rotate(2deg);position:relative;overflow:hidden}
+.logo-card:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;border:1px solid rgba(154,107,19,.22)}
+.logo-placeholder{text-align:center;color:#111;position:relative}
+.logo-placeholder .ys{font-family:"Space Grotesk";font-size:7rem;font-weight:700;letter-spacing:-.18em;margin-right:.18em;background:linear-gradient(135deg,#8d620e,#f5d477,#9a6b13);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-placeholder .word{font-family:"Space Grotesk";font-size:2rem;font-weight:700;letter-spacing:.2em}
+.logo-placeholder small{display:block;color:#9a6b13;letter-spacing:.42em;margin-top:2px}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.68rem;letter-spacing:.2em;color:#777;text-transform:uppercase}
+
+/* Ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:#0d0d0b}
+.ticker-track{display:flex;width:max-content;animation:marquee 28s linear infinite;padding:20px 0}
+.ticker-item{font-family:"Space Grotesk";font-size:1rem;font-weight:600;letter-spacing:.13em;padding:0 28px;white-space:nowrap}
+.ticker-item b{color:var(--gold)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* About */
+.about{background:var(--cream);color:#111;padding-top:20px}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:start}
+.about h2{margin-top:22px}
+.about-copy{font-size:1.15rem;color:#514d45;max-width:720px}
+.about-copy p+p{margin-top:20px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pill{border:1px solid #c9c0ad;padding:8px 13px;border-radius:999px;font-size:.8rem}
+.about .eyebrow:before{background:var(--gold3)}
+.about-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:75px}
+.about-panel{border:1px solid #d7cebd;background:rgba(255,255,255,.45);padding:38px}
+.about-panel h3{font-size:clamp(1.7rem,3vw,2.5rem);margin:18px 0 30px;letter-spacing:-.04em}
+.about-points{display:grid;gap:0}
+.about-points>div{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:18px 0;border-top:1px solid #d7cebd}
+.about-points b{color:var(--gold3);font-family:"Space Grotesk";font-size:.8rem}
+.about-points p{color:#5f5a51;font-size:.9rem}
+.mission-panel{background:#11110f;color:#fff;border-color:rgba(214,166,50,.24)}
+.mission-panel .eyebrow:before{background:var(--gold)}
+.mission-panel ul{list-style:none;display:grid;gap:15px}
+.mission-panel li{position:relative;padding-left:25px;color:#aaa79f;font-size:.91rem}
+.mission-panel li:before{content:"✦";position:absolute;left:0;top:0;color:var(--gold2)}
+.mission-panel li strong{color:#eee}
+.vision-box{margin-top:36px;padding-top:30px;border-top:1px solid rgba(214,166,50,.25)}
+.vision-box h3{font-size:1.65rem;margin:16px 0 12px}
+.vision-box p{color:#aaa79f;font-size:.92rem}
+@media(max-width:1000px){
+  .about-detail-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .about-panel{padding:26px 20px}
+  .about-detail-grid{margin-top:50px}
+}
+
+
+/* Services */
+.services{background:var(--black)}
+.service-row.hidden{display:none}
+.services-container{position:relative}
+.show-more-btn{display:block;width:100%;margin-top:40px;text-align:center}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:55px}
+.section-head>div:last-child{max-width:420px;color:var(--muted)}
+.service-list{border-top:1px solid var(--line)}
+.service-row{display:grid;grid-template-columns:70px 1fr 2fr 35px;gap:25px;align-items:center;padding:29px 0;border-bottom:1px solid var(--line);transition:.3s}
+.service-row:hover{padding-left:15px;background:linear-gradient(90deg,rgba(214,166,50,.05),transparent)}
+.service-no{color:var(--gold);font-family:"Space Grotesk";font-weight:700}
+.service-row h3{font-size:1.3rem}
+.service-row p{color:#8e8b84;font-size:.9rem}
+.arrow{color:var(--gold2);font-size:1.3rem}
+
+/* Showcase */
+.showcase{background:#10100e}
+.projects{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.project{min-height:330px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,#191916,#0b0b0a);position:relative;overflow:hidden;padding:25px;display:flex;flex-direction:column;justify-content:flex-end}
+.project:nth-child(1){grid-column:span 7}.project:nth-child(2){grid-column:span 5}.project:nth-child(3){grid-column:span 5}.project:nth-child(4){grid-column:span 7}
+.project:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;right:-80px;top:-80px;background:radial-gradient(circle,rgba(214,166,50,.25),transparent 68%);transition:.5s}
+.project:hover:before{transform:scale(1.35)}
+.project h3,.project p,.project small{position:relative;z-index:1}
+.project h3{font-size:1.8rem;margin-top:8px}.project p{color:#9d9a92;margin-top:7px;font-size:.9rem}
+.project small{color:var(--gold2);letter-spacing:.1em;text-transform:uppercase}
+
+/* Industries */
+.industries{background:var(--cream);color:#111}
+.industry-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:55px}
+.industry{padding:30px;border:1px solid #d7cebd;margin:-1px 0 0 -1px;min-height:180px;transition:.3s}
+.industry:hover{background:#fff}
+.industry span{color:var(--gold3);font-family:"Space Grotesk";font-size:.8rem;font-weight:700}
+.industry h3{font-size:1.5rem;margin:18px 0 8px}.industry p{color:#686257;font-size:.9rem}
+
+/* Why */
+.why{background:var(--black)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:55px}
+.why-card{background:var(--black);padding:35px;min-height:230px}
+.why-card span{color:var(--gold);font-family:"Space Grotesk";font-weight:700}
+.why-card h3{font-size:1.4rem;margin:28px 0 10px}.why-card p{color:#8e8b84;font-size:.9rem}
+
+/* Process */
+.process{background:#0d0d0b}
+.process-line{display:grid;grid-template-columns:repeat(5,1fr);margin-top:55px;border-top:1px solid var(--line)}
+.step{padding:30px 20px 20px;border-right:1px solid var(--line);position:relative}
+.step:first-child{border-left:1px solid var(--line)}
+.step-no{color:var(--gold);font-family:"Space Grotesk";font-weight:700}
+.step h3{margin:25px 0 10px;font-size:1.3rem}.step p{color:#8e8b84;font-size:.86rem}
+
+/* Careers */
+.careers{background:var(--cream);color:#111}
+.career-banner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;padding:45px;border:1px solid #d6ccba;background:#fff}
+.career-banner p{color:#656056;max-width:650px;margin-top:12px}
+
+/* Contact */
+.contact{background:var(--black)}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.contact-info h2{margin-top:20px}
+.contact-list{margin-top:35px;display:grid;gap:18px}
+.contact-item small{color:#77736b;display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.68rem}
+.contact-item a,.contact-item div{font-size:1rem;margin-top:3px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#77736b}
+.field input,.field select,.field textarea{background:#11110f;border:1px solid rgba(255,255,255,.13);color:#fff;padding:14px 15px;outline:0;border-radius:4px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field textarea{min-height:130px;resize:vertical}
+.form-note{grid-column:1/-1;color:#66635d;font-size:.75rem}
+
+/* Footer */
+footer{background:#050505;border-top:1px solid var(--line);padding:60px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:45px;padding-bottom:55px}
+.footer-brand p{color:#77736b;max-width:300px;margin-top:18px;font-size:.88rem}
+.footer-col h4{color:var(--gold2);font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;margin-bottom:18px}
+.footer-col a{display:block;color:#aaa79f;font-size:.85rem;margin:10px 0;transition:.2s}.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;color:#5e5b55;font-size:.72rem;display:flex;justify-content:space-between;gap:20px}
+
+/* Toast */
+.toast{position:fixed;right:20px;bottom:20px;background:#fff;color:#111;padding:15px 18px;border-left:3px solid var(--gold);box-shadow:0 20px 60px #0008;transform:translateY(120px);opacity:0;transition:.4s;z-index:2000;font-size:.85rem}
+.toast.show{transform:none;opacity:1}
+
+/* Responsive */
+@media(max-width:1000px){
+  .navlinks{display:none}.nav-cta .btn{display:none}.menu{display:block}
+  .hero-content,.about-grid,.contact-grid{grid-template-columns:1fr;gap:45px}
+  .hero{padding-bottom:80px}.hero-visual{order:-1;padding-top:80px}.logo-card{width:280px}
+  .hero h1{font-size:clamp(3.2rem,11vw,6rem)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .service-row{grid-template-columns:50px 1fr 30px}.service-row p{grid-column:2/-1}
+  .industry-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
+  .process-line{grid-template-columns:1fr}.step{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .career-banner{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .container{width:min(calc(100% - 28px),var(--max))}
+  .section{padding:75px 0}
+  .nav{height:70px}.brand-text strong{font-size:.85rem}.brand-mark{width:37px;height:37px}
+  .hero-content{padding-top:85px}.hero h1{font-size:3.35rem}.hero-copy{font-size:.94rem}
+  .hero-orb{width:350px;height:350px;right:-170px;top:27%}
+  .stats-grid{grid-template-columns:1fr}.stat{border-bottom:1px solid #d8d0bf}
+  .section-head{display:block}.section-head>div:last-child{margin-top:20px}
+  .service-row{grid-template-columns:35px 1fr 25px;gap:12px}.service-row h3{font-size:1.05rem}
+  .projects{display:grid;grid-template-columns:1fr}.project,.project:nth-child(n){grid-column:auto;min-height:260px}
+  .industry-grid,.why-grid{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}.field.full,.form-note{grid-column:auto}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .footer-brand{grid-column:1/-1}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:7px}
+  .career-banner{padding:28px}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <a href="#home" class="brand" aria-label="YARSZ TECHNOLOGIES Home">
+      <div class="brand-mark">YS</div>
+      <div class="brand-text"><strong>YARSZ</strong><span>TECHNOLOGIES</span></div>
+    </a>
+    <nav class="navlinks" aria-label="Primary navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a><a href="#industries">Industries</a><a href="#careers">Careers</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta"><a class="btn gold" href="#contact">Start a Project ↗</a><button class="menu" id="menu" aria-label="Open menu">☰</button></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="grid-bg"></div><div class="hero-orb"></div>
+  <div class="container hero-content">
+    <div>
+      <span class="eyebrow reveal">YARSZ TECHNOLOGIES</span>
+      <h1 class="reveal">Technology.<br><span class="gold">Talent.</span><br>Transformation.</h1>
+      <p class="hero-copy reveal">We build digital solutions that move business forward — connecting software, IT, BPO, healthcare, education, recruitment, startup support and digital growth under one technology partner.</p>
+      <div class="hero-actions reveal"><a class="btn gold" href="#services">Explore Services ↗</a><a class="btn ghost" href="#contact">Talk to Us</a></div>
+      <div class="hero-note reveal">Technology, talent and transformation for modern businesses.</div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="logo-card" aria-label="YARSZ Technologies brand mark">
+        <div class="logo-placeholder"><div class="ys">YS</div><div class="word">YARSZ</div><small>TECHNOLOGIES</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll">Scroll to explore ↓</div>
+</section>
+
+<div class="ticker" aria-label="Services ticker"><div class="ticker-track">
+  <div class="ticker-item">SOFTWARE & IT <b>✦</b></div><div class="ticker-item">BPO <b>✦</b></div><div class="ticker-item">HEALTHCARE <b>✦</b></div><div class="ticker-item">OUTSOURCING <b>✦</b></div><div class="ticker-item">STARTUPS <b>✦</b></div><div class="ticker-item">DIGITAL MARKETING <b>✦</b></div>
+  <div class="ticker-item">SOFTWARE & IT <b>✦</b></div><div class="ticker-item">BPO <b>✦</b></div><div class="ticker-item">HEALTHCARE <b>✦</b></div><div class="ticker-item">OUTSOURCING <b>✦</b></div><div class="ticker-item">STARTUPS <b>✦</b></div><div class="ticker-item">DIGITAL MARKETING <b>✦</b></div>
+</div></div>
+
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal"><span class="eyebrow">About YARSZ</span><h2>Technology built for transformation.</h2></div>
+      <div class="about-copy reveal">
+        <p><strong>YARSZ TECHNOLOGIES</strong> is a globally recognized IT solutions provider committed to delivering innovative, reliable, and scalable technology services across a broad spectrum of industries. Driven by a passion for digital transformation and a focus on excellence, we empower businesses to evolve, adapt, and thrive in an ever-changing technological landscape.</p>
+        <p>Our company was founded by <strong>Founder Mrs. R. Yakavi Subaith & Co-Founder Mr. N. Ravi, alongside CEO & Management Head Mr. K. Subaith.</strong> Our leadership is dedicated to supporting clients across India by delivering high-quality, sustainable projects designed for long-term success.</p>
+        <p><strong>YARSZ TECHNOLOGIES is a SISTER CONCERN Company of Fheenix Tech Solutions (FTS).</strong> As a member of the FTS group, YARSZ is authorized to provide FTS software and services, including project outsourcing and company development solutions. With the strategic support of Fheenix Tech Solutions, we deliver best-in-class services to diverse clients across multiple locations.</p>
+        <p>At <strong>YARSZ TECHNOLOGIES</strong>, we combine deep industry expertise with cutting-edge technology to offer end-to-end solutions that address the real-world challenges of modern enterprises. Our team of skilled professionals is dedicated to delivering impactful results, ensuring our clients stay ahead of the curve in today’s competitive market.</p>
+        <p>We pride ourselves on fostering long-term partnerships driven by trust, transparency, and shared success. Through our exclusive franchise model, we are opening doors for entrepreneurs and business leaders to join the <strong>YARSZ TECHNOLOGIES</strong> journey—leveraging our brand strength, technical resources, and global network to build and grow their own IT ventures.</p>
+        <div class="pills"><span class="pill">Technology</span><span class="pill">Outsourcing</span><span class="pill">Healthcare</span><span class="pill">Education</span><span class="pill">Recruitment</span><span class="pill">Digital Growth</span></div>
+      </div>
+    </div>
+
+    <div class="about-detail-grid">
+      <div class="about-panel reveal">
+        <span class="eyebrow">Why Choose Us</span>
+        <h3>Built on experience, execution and trust.</h3>
+        <div class="about-points">
+          <div><b>01</b><p><strong>4+ Years of Industry Experience</strong> in customer engagement and technology.</p></div>
+          <div><b>02</b><p><strong>Proven Track Record:</strong> Over 100+ freelancers trained and members successfully placed in IT, BPO, healthcare, and manufacturing companies over the years.</p></div>
+          <div><b>03</b><p><strong>Strategic Outsourcing:</strong> IT and BPO project outsourcing for multiple startup companies, fostering business growth through specialized project management.</p></div>
+          <div><b>04</b><p><strong>Comprehensive Expertise:</strong> Software & IT Services, BPO, Healthcare Services, IT Consultancy and IT Enabled Services (ITES), Educational Services, Recruitment & Placement, Digital Marketing, and Business Consultation.</p></div>
+          <div><b>05</b><p><strong>Technology-Driven Execution:</strong> Utilizing automation, analytics, and compliance to ensure high-quality results.</p></div>
+          <div><b>06</b><p><strong>Client-Focused Approach:</strong> Delivering measurable, result-oriented solutions tailored to your needs.</p></div>
+          <div><b>07</b><p><strong>Commitment to Quality:</strong> Ensuring excellence through structured processes and continuous improvement.</p></div>
+        </div>
+      </div>
+
+      <div class="about-panel mission-panel reveal">
+        <span class="eyebrow">Our Mission</span>
+        <h3>Creating opportunities through technology.</h3>
+        <ul>
+          <li>To deliver high-quality, reliable, and cost-effective IT services to clients worldwide.</li>
+          <li>To create a powerful network of <strong>YARSZ TECHNOLOGIES</strong> by providing IT & BPO Projects Outsourcing that enable individuals to build successful businesses under the <strong>FTS</strong> brand.</li>
+          <li>To provide more Jobs & Business Opportunities to dedicated and interested people.</li>
+          <li>To foster long-term partnerships through transparency, innovation, and dedicated support.</li>
+          <li>To continuously evolve with the latest technologies, ensuring our partners and clients stay ahead in the digital world.</li>
+        </ul>
+
+        <div class="vision-box">
+          <span class="eyebrow">Our Vision</span>
+          <h3>Global leadership through innovation.</h3>
+          <p>To be a global leader in IT innovation, empowering businesses and entrepreneurs through cutting-edge technology solutions and scalable franchise opportunities that drive digital transformation and economic growth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">What we do</span><h2>Services built<br>around outcomes.</h2></div><div>One partner for technology, operations, talent and digital growth. Explore the full YARSZ service ecosystem.</div></div>
+    <div class="service-list">
+      <a class="service-row reveal" href="#contact"><span class="service-no">01</span><h3>Software & IT Services</h3><p>Custom software, web applications, automation, infrastructure, cloud, APIs, databases and application support.</p><span class="arrow">↗</span></a>
+      <a class="service-row reveal" href="#contact"><span class="service-no">02</span><h3>BPO Services</h3><p>Customer support, back-office operations, data processing, documentation, workflow management and quality control.</p><span class="arrow">↗</span></a>
+      <a class="service-row reveal" href="#contact"><span class="service-no">03</span><h3>Healthcare Services</h3><p>Healthcare IT, patient-management systems, digital records, medical billing, claims and operational support.</p><span class="arrow">↗</span></a>
+      <a class="service-row reveal hidden" href="#contact"><span class="service-no">04</span><h3>IT & BPO Project Outsourcing</h3><p>Complete project execution, dedicated teams, development resources, managed services and long-term support.</p><span class="arrow">↗</span></a>
+      <a class="service-row reveal hidden" href="#contact"><span class="service-no">05</span><h3>Company Startup Services</h3><p>Idea evaluation, planning, branding, technology, launch, customer acquisition and growth support.</p><span class="arrow">↗</span></a>
+      <a class="service-row reveal hidden" href="#contact"><span class="service-no">06</span><h3>IT Consultant & IT Enabled Services</h3><p>Technology strategy, digital transformation, system assessment, data services, managed support and automation.</p><span class="arrow">↗</span></a>
+      <a class="service-row reveal hidden" href="#contact"><span class="service-no">07</span><h3>Educational Services</h3><p>Technology training, internships, project training, career preparation, professional and corporate skill programs.</p><span class="arrow">↗</span></a>
+      <a class="service-row reveal hidden" href="#careers"><span class="service-no">08</span><h3>Recruitment & Placement Services</h3><p>IT, BPO and corporate recruitment connecting qualified talent with meaningful opportunities.</p><span class="arrow">↗</span></a>
+      <a class="service-row reveal hidden" href="#contact"><span class="service-no">09</span><h3>Digital Marketing Services</h3><p>SEO, social media, paid advertising, content marketing, landing pages, analytics and campaign optimization.</p><span class="arrow">↗</span></a>
+      <a class="service-row reveal hidden" href="#careers"><span class="service-no">10</span><h3>Jobs & Business Opportunities</h3><p>Career opportunities plus technology, outsourcing, business collaboration and referral partnership opportunities.</p><span class="arrow">↗</span></a>
+    </div>
+    <div style="text-align:center;margin-top:40px"><button class="btn gold" id="toggleServices" onclick="toggleServices()">Show More Services ↗</button></div>
+  </div>
+</section>
+
+<section class="showcase section" id="portfolio">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">Selected work</span><h2>Work made to create<br>business impact.</h2></div><div>Portfolio content is structured for real YARSZ projects. Replace the labeled placeholders with verified case studies when available.</div></div>
+    <div class="projects">
+      <article class="project reveal"><small>Web / Placeholder</small><h3>Digital Experience</h3><p>Premium website and digital experience case study placeholder.</p></article>
+      <article class="project reveal"><small>Software / Placeholder</small><h3>Business Platform</h3><p>Custom software solution case study placeholder.</p></article>
+      <article class="project reveal"><small>Healthcare / Placeholder</small><h3>Healthcare Workflow</h3><p>Healthcare technology case study placeholder.</p></article>
+      <article class="project reveal"><small>Marketing / Placeholder</small><h3>Growth Campaign</h3><p>Digital marketing and performance case study placeholder.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="industries section" id="industries">
+  <div class="container">
+    <span class="eyebrow reveal">Industries</span><h2 class="reveal" style="margin-top:20px">Built for different<br>business realities.</h2>
+    <div class="industry-grid">
+      <article class="industry reveal"><span>01</span><h3>Healthcare</h3><p>Technology and operational solutions for healthcare organizations.</p></article>
+      <article class="industry reveal"><span>02</span><h3>Education</h3><p>Digital learning and education solutions.</p></article>
+      <article class="industry reveal"><span>03</span><h3>Travel</h3><p>Technology and support services for travel businesses.</p></article>
+      <article class="industry reveal"><span>04</span><h3>Startups</h3><p>Technology, branding and business support for new ventures.</p></article>
+      <article class="industry reveal"><span>05</span><h3>SMEs</h3><p>Cost-effective technology and outsourcing solutions.</p></article>
+      <article class="industry reveal"><span>06</span><h3>Enterprise</h3><p>Scalable technology and managed services.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="why section">
+  <div class="container">
+    <span class="eyebrow reveal">Why YARSZ</span><h2 class="reveal" style="margin-top:20px">One partner.<br>Multiple capabilities.</h2>
+    <div class="why-grid">
+      <article class="why-card reveal"><span>01</span><h3>One Partner</h3><p>Technology, outsourcing, marketing and business services under one roof.</p></article>
+      <article class="why-card reveal"><span>02</span><h3>Scalable Solutions</h3><p>Solutions designed to grow with the business.</p></article>
+      <article class="why-card reveal"><span>03</span><h3>Skilled Teams</h3><p>Technology and business professionals across multiple domains.</p></article>
+      <article class="why-card reveal"><span>04</span><h3>Business Focus</h3><p>Solutions designed around actual business outcomes.</p></article>
+      <article class="why-card reveal"><span>05</span><h3>Flexible Engagement</h3><p>Project-based, dedicated team and long-term models.</p></article>
+      <article class="why-card reveal"><span>06</span><h3>Ongoing Support</h3><p>Continuous support after launch.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="process section">
+  <div class="container">
+    <span class="eyebrow reveal">How we work</span><h2 class="reveal" style="margin-top:20px">From requirement<br>to real-world impact.</h2>
+    <div class="process-line">
+      <div class="step reveal"><span class="step-no">01</span><h3>Discover</h3><p>Understand the business and requirements.</p></div>
+      <div class="step reveal"><span class="step-no">02</span><h3>Strategize</h3><p>Create the right technology and business approach.</p></div>
+      <div class="step reveal"><span class="step-no">03</span><h3>Design</h3><p>Build the experience, architecture and workflow.</p></div>
+      <div class="step reveal"><span class="step-no">04</span><h3>Develop</h3><p>Implement and test the solution.</p></div>
+      <div class="step reveal"><span class="step-no">05</span><h3>Grow</h3><p>Launch, monitor, optimize and support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="careers section" id="careers">
+  <div class="container">
+    <span class="eyebrow reveal">Careers & opportunities</span>
+    <div class="career-banner reveal" style="margin-top:22px">
+      <div><h2>Build your next chapter with YARSZ.</h2><p>Explore open positions, technology internships, project training and career preparation. Business collaboration opportunities are also welcome.</p></div>
+      <a class="btn gold" href="#contact">Explore Opportunities ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal"><span class="eyebrow">Let's talk</span><h2>Let's build something that matters.</h2><p class="muted" style="margin-top:20px;max-width:510px">Have a project, business idea or hiring requirement? Tell us what you are building and start a conversation with YARSZ TECHNOLOGIES.</p>
+      <div class="contact-list">
+        <div class="contact-item"><small>Phone</small><a href="tel:+919677187032">+91-9677187032</a></div>
+        <div class="contact-item"><small>Email</small><a href="mailto:yarsztechnologies@gmail.com">yarsztechnologies@gmail.com</a></div>
+        <div class="contact-item"><small>Location</small><a href="https://maps.app.goo.gl/xGCSHYu2Q7WhfhvJ9" target="_blank">TIDEL NEO, Villupuram, Tamil Nadu</a></div>
+      </div>
+    </div>
+    <form class="form reveal" id="contactForm">
+      <div class="field"><label>Full Name</label><input required name="name" placeholder="Your name"></div>
+      <div class="field"><label>Company Name</label><input name="company" placeholder="Company"></div>
+      <div class="field"><label>Email</label><input required type="email" name="email" placeholder="you@company.com"></div>
+      <div class="field"><label>Phone</label><input name="phone" placeholder="+91"></div>
+      <div class="field"><label>Service Required</label><select name="service"><option>Software & IT</option><option>BPO</option><option>Healthcare</option><option>Outsourcing</option><option>Startup Services</option><option>IT Consulting</option><option>Educational Services</option><option>Recruitment</option><option>Digital Marketing</option><option>Jobs / Business Opportunities</option></select></div>
+      <div class="field full"><label>Message</label><textarea required name="message" placeholder="Tell us about your requirement..."></textarea></div>
+      <div class="form-note">This demo form validates locally. Connect it to your preferred email/API endpoint before production.</div>
+      <div class="field full"><button class="btn gold" type="submit">Send Enquiry ↗</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="#home" class="brand"><div class="brand-mark">YS</div><div class="brand-text"><strong>YARSZ</strong><span>TECHNOLOGIES</span></div></a><p>Technology, talent and transformation for modern businesses.</p></div>
+      <div class="footer-col"><h4>Company</h4><a href="#about">About Us</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#careers">Careers</a><a href="#contact">Contact</a></div>
+      <div class="footer-col"><h4>Services</h4><a href="#services">Software & IT</a><a href="#services">BPO</a><a href="#services">Healthcare</a><a href="#services">Outsourcing</a><a href="#services">Digital Marketing</a></div>
+      <div class="footer-col"><h4>Contact</h4><a href="tel:+919677187032">+91-9677187032</a><a href="mailto:yarsztechnologies@gmail.com">yarsztechnologies@gmail.com</a><a href="https://maps.app.goo.gl/xGCSHYu2Q7WhfhvJ9" target="_blank">TIDEL NEO, Villupuram</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 YARSZ TECHNOLOGIES. All rights reserved.</span><span>Technology. Talent. Transformation.</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Thanks — your enquiry is ready to be connected to YARSZ.</div>
+
+<script>
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>30));
+
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}})
+},{threshold:.12});
+reveals.forEach(el=>observer.observe(el));
+
+const menu=document.getElementById('menu');
+const nav=document.querySelector('.navlinks');
+menu.addEventListener('click',()=>{
+  const open=nav.style.display==='flex';
+  nav.style.display=open?'none':'flex';
+  if(!open){
+    nav.style.position='absolute';nav.style.top='70px';nav.style.left='14px';nav.style.right='14px';
+    nav.style.background='#11110f';nav.style.padding='18px';nav.style.flexDirection='column';nav.style.alignItems='flex-start';
+    nav.style.border='1px solid rgba(214,166,50,.2)';
+  }
+});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=1000)nav.style.display='none'}));
+
+let servicesExpanded=false;
+
+function toggleServices(){
+  const allServices=document.querySelectorAll('.service-row');
+  const btn=document.getElementById('toggleServices');
+  
+  servicesExpanded=!servicesExpanded;
+  
+  // Services 04-10 (index 3-9) should toggle
+  for(let i=3; i<allServices.length; i++){
+    allServices[i].classList.toggle('hidden');
+  }
+  
+  btn.textContent=servicesExpanded?'Show Less Services ↑':'Show More Services ↗';
+}
+
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=new FormData(e.currentTarget);
+  const subject=encodeURIComponent('YARSZ Website Enquiry — '+(data.get('service')||'General'));
+  const body=encodeURIComponent(
+    'Name: '+data.get('name')+'\nCompany: '+data.get('company')+'\nEmail: '+data.get('email')+
+    '\nPhone: '+data.get('phone')+'\nService: '+data.get('service')+
+    '\n\nMessage:\n'+data.get('message')
+  );
+  window.location.href='mailto:yarsztechnologies@gmail.com?subject='+subject+'&body='+body;
+  const toast=document.getElementById('toast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),4500);
+});
+</script>
+</body>
+</html>
